@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Portal{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold text-dark">Hello, <span class="text-success">{{ user.get_full_name|default:user.username }}</span> 👋</h2>
+    <p class="text-muted">Welcome to your student portal. Here's an overview of your progress.</p>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-4 mb-4">
+    {% if student_obj %}
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3">
+                    <i class="bi bi-person-badge text-primary fs-2"></i>
+                </div>
+                <div>
+                    <div class="fw-bold text-dark">{{ student_obj.class_assigned }}</div>
+                    <div class="text-muted small fw-semibold">My Class · Section {{ student_obj.section }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-success bg-opacity-10 rounded-3 p-3 me-3">
+                    <i class="bi bi-check-circle text-success fs-2"></i>
+                </div>
+                <div>
+                    <div class="fw-bold fs-3 text-dark">{{ present_count }}</div>
+                    <div class="text-muted small fw-semibold">Days Present</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-danger bg-opacity-10 rounded-3 p-3 me-3">
+                    <i class="bi bi-x-circle text-danger fs-2"></i>
+                </div>
+                <div>
+                    <div class="fw-bold fs-3 text-dark">{{ absent_count }}</div>
+                    <div class="text-muted small fw-semibold">Days Absent</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-warning rounded-3">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            Your student profile has not been linked yet. Contact the admin.
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="row g-4">
+    <!-- Attendance History -->
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-bottom pt-4 pb-3">
+                <h5 class="fw-bold m-0">Recent Attendance</h5>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    {% for rec in attendance_records %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                        <span class="text-muted small fw-semibold">{{ rec.date }}</span>
+                        {% if rec.status == 'present' %}
+                            <span class="badge bg-success rounded-pill px-3">Present</span>
+                        {% elif rec.status == 'absent' %}
+                            <span class="badge bg-danger rounded-pill px-3">Absent</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark rounded-pill px-3">Late</span>
+                        {% endif %}
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-center text-muted py-4">No attendance records found.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notices -->
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-bottom pt-4 pb-3 d-flex justify-content-between">
+                <h5 class="fw-bold m-0">Announcements</h5>
+                <a href="{% url 'notice_list' %}" class="btn btn-sm btn-outline-primary fw-semibold">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    {% for notice in recent_notices %}
+                    <li class="list-group-item px-4 py-3">
+                        <div class="fw-semibold text-dark mb-1">{{ notice.title }}</div>
+                        <p class="text-muted small mb-0">{{ notice.body|truncatewords:12 }}</p>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-center text-muted py-4">No notices yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Our School{% endblock %}
+
+{% block body %}
+<!-- Reusing Nav for consistency outside dashboard -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary fs-4" href="/">Our School</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navT">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navT">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-semibold align-items-center">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'admissions' %}">Admissions</a></li>
+                <li class="nav-item"><a class="nav-link active text-primary" href="{% url 'contact' %}">Contact</a></li>
+                <li class="nav-item ms-lg-3"><a class="btn btn-primary px-4 fw-bold shadow-sm" href="{% url 'login' %}">Portal Access</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5 mt-4">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-dark">Get in Touch</h1>
+        <p class="lead text-muted">We're here to answer any questions you may have about our school.</p>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body p-4 p-md-5 text-center">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex justify-content-center align-items-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-geo-alt-fill fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold">Visit Us</h4>
+                    <p class="text-muted mt-3">123 Education Boulevard,<br>Knowledge City, ST 56789</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body p-4 p-md-5 text-center">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex justify-content-center align-items-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-envelope-fill fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold">Email Us</h4>
+                    <p class="text-muted mt-3">info@ourschool.edu<br>admissions@ourschool.edu</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100 rounded-4">
+                <div class="card-body p-4 p-md-5 text-center">
+                    <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-inline-flex justify-content-center align-items-center mb-4" style="width: 80px; height: 80px;">
+                        <i class="bi bi-telephone-fill fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold">Call Us</h4>
+                    <p class="text-muted mt-3">+1 (555) 123-4567<br>Mon-Fri, 8:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

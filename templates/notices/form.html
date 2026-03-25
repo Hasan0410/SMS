@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if form.instance.pk %}Edit Notice{% else %}Create Notice{% endif %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold m-0 text-dark"><i class="bi bi-pencil-square text-danger me-2"></i>{% if form.instance.pk %}Edit Notice{% else %}Create Notice{% endif %}</h2>
+    <a href="{% url 'notice_list' %}" class="btn btn-outline-secondary shadow-sm fw-bold"><i class="bi bi-arrow-left me-1"></i> Back to Board</a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 p-md-5">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        {{ form.title|as_crispy_field }}
+                    </div>
+                    
+                    <div class="mb-4">
+                        {{ form.body|as_crispy_field }}
+                    </div>
+                    
+                    <div class="mb-4 bg-light p-3 rounded-3">
+                        <div class="form-check form-switch mb-0">
+                            {{ form.is_active }}
+                            <label class="form-check-label fw-semibold text-dark ms-2" for="{{ form.is_active.id_for_label }}">
+                                Publish Notice immediately
+                            </label>
+                            <div class="form-text text-muted small mt-1">If unchecked, this notice will be saved as a draft.</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                        <a href="{% url 'notice_list' %}" class="btn btn-light me-2 fw-semibold">Cancel</a>
+                        <button type="submit" class="btn btn-danger fw-bold shadow-sm px-4">
+                            {% if form.instance.pk %}<i class="bi bi-save me-1"></i> Save Changes{% else %}<i class="bi bi-megaphone me-1"></i> Post Notice{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

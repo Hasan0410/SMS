@@ -1,0 +1,29 @@
+# School Management System Tasks
+
+- [x] 1. Project Initialization & Structure Setup
+  - [x] Initialize Django project and folder structure (settings, urls, asgi, wsgi)
+  - [x] Create virtual environment and install dependencies
+  - [x] Configure `settings.py` for apps, templates, static files, database
+- [x] 2. Core & Accounts Apps
+  - [x] Set up `core` app for shared utilities and base views
+  - [x] Set up `accounts` app for user management (Admin, Teacher, Student roles)
+  - [x] Implement login, logout views and forms (`templates/auth/login.html`)
+- [x] 3. Dashboard and Landing Page
+  - [x] Implement public landing page view and template (`templates/landing/index.html`)
+  - [x] Implement admin dashboard view (`templates/dashboard/index.html`)
+  - [x] Set up base templates (`base.html`), static CSS, JS, and Images
+- [x] 4. Apps Models and Admin Logic
+  - [x] `students` app: create `Student` model, forms, admin, and URLs
+  - [x] `teachers` app: create `Teacher` model, forms, and URLs
+  - [x] `classes` app: create `Class` model, forms, and URLs
+  - [x] `notices` app: create `Notice` model, forms, and URLs
+- [x] 5. Views and Frontend Layouts
+  - [x] `students` CRUD layout (`templates/students/list.html`, `form.html`)
+  - [x] `teachers` CRUD layout (`templates/teachers/list.html`, `form.html`)
+  - [x] `classes` CRUD layout (`templates/classes/list.html`, `form.html`)
+  - [x] `notices` CRUD layout (`templates/notices/list.html`, `form.html`)
+- [x] 6. Final Polish
+  - [x] Settings Page (`templates/dashboard/settings.html`)
+  - [x] Styling integration (Bootstrap 5, mobile responsiveness)
+  - [x] Database migrations and superuser setup
+  - [x] Wrap up and verify testing with runserver

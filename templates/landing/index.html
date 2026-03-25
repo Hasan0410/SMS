@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Welcome to Our School{% endblock %}
+
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary fs-4" href="/">Our School</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navT">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navT">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-semibold align-items-center">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'admissions' %}">Admissions</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+                <li class="nav-item ms-lg-3"><a class="btn btn-primary px-4 fw-bold shadow-sm" href="{% url 'login' %}">Portal Access</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid px-0">
+    <div class="bg-primary text-white text-center d-flex flex-column justify-content-center align-items-center" style="min-height: 50vh; background: linear-gradient(135deg, rgba(13, 110, 253, 0.95), rgba(0, 50, 150, 0.95));">
+        <div class="container py-5">
+            <h1 class="display-4 fw-bold mb-3">Empowering Education for a Brighter Future</h1>
+            <p class="lead mb-4 fw-light text-white-50">Welcome to our state-of-the-art School Management Portal.</p>
+            <a href="{% url 'login' %}" class="btn btn-light btn-lg px-5 shadow fw-semibold text-primary">Get Started</a>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5 mt-2 mb-5">
+    <div class="row g-4 justify-content-center text-center">
+        <!-- Portal Access Cards -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow h-100 hover-card rounded-4">
+                <div class="card-body p-5">
+                    <div class="mb-4 text-primary"><i class="bi bi-mortarboard" style="font-size: 3.5rem;"></i></div>
+                    <h3 class="h4 fw-bold text-dark">Student Portal</h3>
+                    <p class="text-muted">Access your schedule, grades, attendance, and notices.</p>
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary mt-2 stretched-link fw-semibold">Student Login</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow h-100 hover-card rounded-4">
+                <div class="card-body p-5">
+                    <div class="mb-4 text-warning"><i class="bi bi-person-video3" style="font-size: 3.5rem;"></i></div>
+                    <h3 class="h4 fw-bold text-dark">Teacher Portal</h3>
+                    <p class="text-muted">Manage your classes, record attendance, and grade students.</p>
+                    <a href="{% url 'login' %}" class="btn btn-outline-warning mt-2 stretched-link fw-semibold">Teacher Login</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow h-100 hover-card rounded-4">
+                <div class="card-body p-5">
+                    <div class="mb-4 text-success"><i class="bi bi-shield-lock" style="font-size: 3.5rem;"></i></div>
+                    <h3 class="h4 fw-bold text-dark">Admin Dashboard</h3>
+                    <p class="text-muted">Full administrative control of users, classes, and settings.</p>
+                    <a href="{% url 'login' %}" class="btn btn-outline-success mt-2 stretched-link fw-semibold">Admin Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facilities Section -->
+    <div class="row g-4 mt-5">
+        <div class="col-12 text-center mb-3">
+            <h2 class="fw-bold text-dark">Our World-Class Facilities</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">We provide a nurturing environment equipped with modern infrastructure to support your child's academic and personal growth.</p>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-white rounded-4 shadow-sm border-0 text-center h-100">
+                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex p-3 mb-3"><i class="bi bi-laptop fs-3"></i></div>
+                <h5 class="fw-bold">Modern Tech Lab</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-white rounded-4 shadow-sm border-0 text-center h-100">
+                <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex p-3 mb-3"><i class="bi bi-book fs-3"></i></div>
+                <h5 class="fw-bold">Digital Library</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-white rounded-4 shadow-sm border-0 text-center h-100">
+                <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-inline-flex p-3 mb-3"><i class="bi bi-trophy fs-3"></i></div>
+                <h5 class="fw-bold">Indoor Sports</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-white rounded-4 shadow-sm border-0 text-center h-100">
+                <div class="bg-danger bg-opacity-10 text-danger rounded-circle d-inline-flex p-3 mb-3"><i class="bi bi-palette fs-3"></i></div>
+                <h5 class="fw-bold">Art & Design</h5>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

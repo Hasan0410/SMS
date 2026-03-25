@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Take Attendance{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold m-0 text-dark"><i class="bi bi-pencil-square text-primary me-2"></i>Take Attendance</h2>
+    <a href="{% url 'attendance_list' %}" class="btn btn-outline-secondary fw-bold shadow-sm">
+        <i class="bi bi-list-check me-1"></i> View Records
+    </a>
+</div>
+
+<!-- Class & Date Selector -->
+<div class="card border-0 shadow-sm rounded-3 mb-4">
+    <div class="card-body p-4">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">Select Class</label>
+                <select name="class_id" class="form-select" onchange="this.form.submit()">
+                    <option value="">-- Choose a class --</option>
+                    {% for cls in classes %}
+                    <option value="{{ cls.pk }}" {% if selected_class.pk == cls.pk %}selected{% endif %}>
+                        {{ cls.class_name }} — Section {{ cls.section }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Date</label>
+                <input type="date" name="date" class="form-control" value="{{ date }}" onchange="this.form.submit()">
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-outline-primary w-100 fw-semibold">
+                    <i class="bi bi-arrow-repeat me-1"></i> Reload
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if selected_class and students %}
+<!-- Attendance Marking Form -->
+<div class="card border-0 shadow-sm rounded-3">
+    <div class="card-header bg-white border-bottom pt-4 pb-3 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold m-0">
+            {{ selected_class.class_name }} — Section {{ selected_class.section }}
+            <span class="text-muted fw-normal fs-6 ms-2">{{ date }}</span>
+        </h5>
+        <span class="badge bg-primary rounded-pill">{{ students.count }} student{{ students.count|pluralize }}</span>
+    </div>
+    <div class="card-body p-0">
+        <form method="post" action="{% url 'attendance_take' %}">
+            {% csrf_token %}
+            <input type="hidden" name="class_id" value="{{ selected_class.pk }}">
+            <input type="hidden" name="date" value="{{ date }}">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-muted small text-uppercase">
+                        <tr>
+                            <th class="ps-4">#</th>
+                            <th>Student Name</th>
+                            <th>Section</th>
+                            <th class="text-center">Present</th>
+                            <th class="text-center">Absent</th>
+                            <th class="text-center">Late</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td class="ps-4 text-muted fw-medium">{{ forloop.counter }}</td>
+                            <td class="fw-semibold text-dark">{{ student.name }}</td>
+                            <td class="text-muted">{{ student.section }}</td>
+                            <td class="text-center">
+                                <input type="radio" class="btn-check" name="status_{{ student.pk }}" id="present_{{ student.pk }}" value="present" {% if student.current_status == 'present' %}checked{% endif %}>
+                                <label class="btn btn-sm btn-outline-success px-3" for="present_{{ student.pk }}"><i class="bi bi-check-lg"></i></label>
+                            </td>
+                            <td class="text-center">
+                                <input type="radio" class="btn-check" name="status_{{ student.pk }}" id="absent_{{ student.pk }}" value="absent" {% if student.current_status == 'absent' %}checked{% endif %}>
+                                <label class="btn btn-sm btn-outline-danger px-3" for="absent_{{ student.pk }}"><i class="bi bi-x-lg"></i></label>
+                            </td>
+                            <td class="text-center">
+                                <input type="radio" class="btn-check" name="status_{{ student.pk }}" id="late_{{ student.pk }}" value="late" {% if student.current_status == 'late' %}checked{% endif %}>
+                                <label class="btn btn-sm btn-outline-warning px-3" for="late_{{ student.pk }}"><i class="bi bi-clock"></i></label>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-4 border-top d-flex justify-content-between align-items-center bg-light">
+                <span class="text-muted small"><i class="bi bi-info-circle me-1"></i>Click the buttons in each row to mark attendance, then save.</span>
+                <button type="submit" class="btn btn-primary fw-bold px-5 shadow-sm">
+                    <i class="bi bi-save me-2"></i>Save Attendance
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% elif selected_class and not students %}
+<div class="alert alert-warning rounded-3">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    No students are assigned to <strong>{{ selected_class.class_name }}</strong> yet.
+</div>
+{% else %}
+<div class="card border-0 shadow-sm rounded-3">
+    <div class="card-body py-5 text-center text-muted">
+        <i class="bi bi-mortarboard fs-1 d-block mb-3"></i>
+        <h5 class="fw-bold">Select a Class and Date Above</h5>
+        <p class="mb-0">Choose a class from the dropdown to begin taking attendance.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
